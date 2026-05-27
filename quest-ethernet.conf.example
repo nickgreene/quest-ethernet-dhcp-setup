@@ -1,0 +1,26 @@
+# Quest 3 Ethernet DHCP Configuration — EXAMPLE
+#
+# Copy this file to quest-ethernet.conf and edit it,
+# or run ./discover.sh to auto-detect your hardware.
+#
+# PHYSICAL SETUP:
+#   PC ←→ PC-SIDE NIC ←[Ethernet cable]→ QUEST-SIDE ADAPTER ←[USB-C]→ Quest 3
+#
+# This file stores both sides' identities and the network settings.
+# setup.sh reads this to configure everything.
+
+# ── PC-SIDE (the Ethernet port/adapter on your PC) ──
+# MAC is used to find the correct network interface on any machine.
+PC_ADAPTER_MAC="aa:bb:cc:dd:ee:ff" # Fake Mac Address for example
+PC_ADAPTER_IFACE="enxaabbccddeeff"
+PC_ADAPTER_BUS="USB"
+
+# ── Network settings ──
+SUBNET_PREFIX="192.168.2"
+PC_IP="192.168.2.1"
+QUEST_IP="192.168.2.50"
+SUBNET_MASK="255.255.255.0"
+
+# ── QUEST-SIDE (the USB-C Ethernet adapter plugged into the Quest) ──
+# MAC is used to pin the DHCP lease. Empty = serve any device on the link.
+QUEST_MAC=""
